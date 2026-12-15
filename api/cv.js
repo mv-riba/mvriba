@@ -55,9 +55,9 @@ module.exports = async (req, res) => {
 
   if (body.website) return fail(res, 400, "Something went wrong. Please give it another go."); // honeypot
   if (Number(body.elapsed) < MIN_FILL_MS) return fail(res, 400, "That was a little quick! Please give it another go.");
-  if (!name) return fail(res, 400, "Could you add your name?");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(res, 400, "That email address doesn't look quite right. Could you check it?");
-  if (body.consent !== true) return fail(res, 400, "Could you tick the box to confirm you're happy for me to keep your details?");
+  if (!name) return fail(res, 400, "Could you please add your name?");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(res, 400, "That email address doesn't look quite right. Could you please check it?");
+  if (body.consent !== true) return fail(res, 400, "Could you please tick the box to confirm you're happy for me to keep your details?");
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
   if (tooMany(ip)) return fail(res, 429, "That's a lot of requests from one place. Please try again a little later.");
