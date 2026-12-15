@@ -24,5 +24,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/assets/Marija-Riba-CV.pdf",
+      "destination": "/experience?cv=1",
+      "permanent": false
+    }
   ]
 }

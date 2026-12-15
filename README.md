@@ -9,7 +9,9 @@ assets/js/posts.js       loads the latest Substack posts on Home and Writing
 assets/js/contact.js     sends the contact form to Formspree without a page reload
 api/posts.js             Vercel function: reads https://mriba.substack.com/feed, returns JSON, cached 1 hour
 assets/fonts/            Inter and Bricolage Grotesque (SIL Open Font License, see *-OFL.txt)
-assets/img/, assets/Marija-Riba-CV.pdf
+assets/img/
+api/cv.js                Vercel function: checks the CV form, logs the request, streams the CV from private Blob storage
+assets/js/cv-gate.js     the Download CV dialog on Experience
 middleware.js            serves the Bebig and Momig showcases at the roots of bebig.mvriba.com and momig.mvriba.com
 vercel.json              clean URLs (/about instead of /about.html) and caching headers
 ```
@@ -34,6 +36,13 @@ vercel.json              clean URLs (/about instead of /about.html) and caching 
   A hidden `_gotcha` field catches spam bots. Set the email that receives messages in the Formspree dashboard.
 - **Newsletter sign-up:** Substack's embed (`https://mriba.substack.com/embed`) on the Writing page,
   with a plain "subscribe on Substack" link underneath.
+
+- **CV download:** the CV is not in this repo. It lives in the private Vercel Blob store `mvriba-private`
+  at `cv/Marija-Riba-CV.pdf`. The Download CV button on Experience opens a form (name, email, optional company,
+  consent). `api/cv.js` validates it (spam trap, minimum fill time, rate limit), saves the request as JSON under
+  `leads/` in the same store, and returns the PDF. A copy also goes to the Formspree form, so each download
+  emails Marija. To update the CV: Vercel → Storage → `mvriba-private` → upload a new file at the same path.
+  To read the requests: the same store, `leads/` folder. The old `/assets/Marija-Riba-CV.pdf` URL redirects to the form.
 
 ## Editing
 

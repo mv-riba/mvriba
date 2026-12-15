@@ -1,0 +1,8 @@
+{
+  "name": "mvriba",
+  "private": true,
+  "description": "mvriba.com: static pages plus small Vercel functions",
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}
