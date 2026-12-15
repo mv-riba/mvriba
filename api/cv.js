@@ -53,18 +53,18 @@ module.exports = async (req, res) => {
   const email = clean(body.email, 254).toLowerCase();
   const company = clean(body.company, 120);
 
-  if (body.website) return fail(res, 400, "Something went wrong. Please try again."); // honeypot
-  if (Number(body.elapsed) < MIN_FILL_MS) return fail(res, 400, "That was a bit quick. Please try again.");
-  if (!name) return fail(res, 400, "Please add your name.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(res, 400, "Please check your email address.");
-  if (body.consent !== true) return fail(res, 400, "Please tick the box so I can store your details.");
+  if (body.website) return fail(res, 400, "Something went wrong. Please give it another go."); // honeypot
+  if (Number(body.elapsed) < MIN_FILL_MS) return fail(res, 400, "That was a little quick! Please give it another go.");
+  if (!name) return fail(res, 400, "Could you add your name?");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return fail(res, 400, "That email address doesn't look quite right. Could you check it?");
+  if (body.consent !== true) return fail(res, 400, "Could you tick the box to confirm you're happy for me to keep your details?");
 
   const ip = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
-  if (tooMany(ip)) return fail(res, 429, "Too many requests. Please try again later.");
+  if (tooMany(ip)) return fail(res, 429, "That's a lot of requests from one place. Please try again a little later.");
 
   try {
     const file = await get(CV_PATHNAME, { access: "private" });
-    if (!file || file.statusCode !== 200) return fail(res, 503, "The CV is unavailable right now. Please contact me and I'll send it.");
+    if (!file || file.statusCode !== 200) return fail(res, 503, "My CV isn't available at the moment. Please get in touch and I'll send it over personally.");
 
     // Log the request (name, email, company, when consent was given). No IP address is stored.
     try {
@@ -86,6 +86,6 @@ module.exports = async (req, res) => {
     res.status(200).send(pdf);
   } catch (error) {
     console.error("CV download failed", error && error.message);
-    fail(res, 500, "Something went wrong. Please try again, or contact me and I'll send it.");
+    fail(res, 500, "Something went wrong on my side. Please try again, or get in touch and I'll send it to you.");
   }
 };

@@ -73,12 +73,12 @@
         fetch(NOTIFY_URL, { method: "POST", body: note, headers: { Accept: "application/json" } }).catch(function () {});
 
         form.reset();
-        status.textContent = "Thanks! Your download should start now.";
+        status.textContent = "Thanks for stopping by! Your download should start now.";
         status.style.color = "#F5A524";
         setTimeout(function () { if (dialog.open) dialog.close(); }, 2500);
       })
       .catch(function (error) {
-        status.textContent = error.message || "Sorry, that didn't work. Please try again.";
+        status.textContent = error.message || "Sorry, that didn't work. Please try again, or get in touch and I'll send my CV over.";
         status.style.color = "#FF8A7A";
       })
       .finally(function () {
